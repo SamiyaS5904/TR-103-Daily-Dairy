@@ -103,7 +103,6 @@
 <section id="overview" class="section">
   <div class="wrap">
     <h2>Training Overview</h2>
-    <div class="overview">
     <div class="prose">
       <p>
         This eight-week industrial training was carried out at Carrot Owl Education
@@ -122,17 +121,6 @@
         as a result.
       </p>
     </div>
-
-      <figure class="overview__shot">
-        <img src="assets/communityflow-sample.png"
-             alt="A post produced by CommunityFlow for the Campus Placement Prep community"
-             loading="lazy" width="2160" height="2700">
-        <figcaption>
-          A post the tool produced on its own &mdash; written, laid out and
-          branded for one community, then published to Telegram.
-        </figcaption>
-      </figure>
-    </div>
   </div>
 </section>
 
@@ -143,34 +131,20 @@
 
     <div class="prose">
       <p>
-        An internal tool that plans, writes, designs and publishes educational posts
-        for Carrot Owl's Telegram communities. One codebase serves every community,
-        and each community is described entirely by its own configuration file, so
-        adding one needs no programming.
-      </p>
-      <p>
-        Five AI stages run in a fixed order &mdash; <strong>Planner</strong>,
-        <strong>Researcher</strong>, <strong>Writer</strong>,
-        <strong>Editor</strong> and <strong>Designer</strong> &mdash; each with a
-        single job. Graphics are not AI-generated: each post's data is filled into
-        an HTML layout themed with the community's own colours and rendered by
-        headless Chromium. A person approves every post before the scheduler
-        publishes it.
+        An internal tool that plans, writes, designs and publishes educational
+        posts for Carrot Owl's Telegram communities. Five stages run in a fixed
+        order &mdash; <strong>Planner</strong>, <strong>Researcher</strong>,
+        <strong>Writer</strong>, <strong>Editor</strong> and
+        <strong>Designer</strong> &mdash; each with a single job, and a person
+        approves every post before the scheduler publishes it.
       </p>
     </div>
 
-    <h3>What was delivered</h3>
     <ul class="compact">
-      <li>One codebase serving <strong>three communities</strong> &mdash; Campus Placement Prep, CAT and MBA Entrance Prep, SAT Prep.</li>
-      <li>Adding a community needs only configuration &mdash; no Python and no new templates.</li>
-      <li>A topic pool that refills itself and rejects repeats, even rephrased ones.</li>
+      <li>One codebase serves <strong>three communities</strong>; adding another needs configuration, not programming.</li>
+      <li>Graphics are not AI-generated &mdash; each post is filled into an HTML layout in the community's own colours and rendered by a browser.</li>
+      <li>A topic pool refills itself and rejects repeats, even rephrased ones.</li>
     </ul>
-
-    <p class="note">
-      Built and demonstrated for the three communities, and prepared for
-      containerised deployment. It was not put into live public use during the
-      internship.
-    </p>
   </div>
 </section>
 

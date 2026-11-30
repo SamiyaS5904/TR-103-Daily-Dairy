@@ -22,7 +22,10 @@
   --sans:  "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", Times, serif;
 
-  --wrap:   74rem;
+  /* 60rem, not 74. Nothing on this page is 74rem wide, so the old
+     column left a few hundred pixels of nothing beside every
+     section. */
+  --wrap:   60rem;
   --radius: 8px;
 }
 
@@ -91,7 +94,7 @@ a { color: var(--accent-ink); }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
 
-.section { padding: 3rem 0; border-bottom: 1px solid var(--line); }
+.section { padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
 .section--tint { background: var(--tint); }
 
 h1, h2, h3, h4 {
@@ -494,54 +497,24 @@ code {
   .week, .cert { page-break-inside: avoid; }
 }
 
-/* --------------------------- wide-screen layout -------------------------- */
-/* Everything below only applies once there is room for a second column. The
-   phone layout is a single column and is left exactly as it was. */
+/* ------------------------- one column, centred --------------------------- */
+/* Everything sits in the same measure now, so nothing is stranded against an
+   edge. The blocks that are narrower than the column by nature are centred
+   rather than left hanging. */
 
-.overview__shot { margin: 0; }
+.prose p { max-width: none; }
 
-.overview__shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
+.outcomes { max-width: none; }
 
-.overview__shot figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-align: left;
-}
+.tags { justify-content: center; }
 
-@media (min-width: 62rem) {
-  /* Text beside the graphic, rather than a column of words with nothing to
-     its right. */
-  .overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-  }
+.mentor,
+.cert { max-width: none; }
 
-  .overview .prose p { max-width: none; }
+.certs { grid-template-columns: minmax(0, 1fr); }
 
-  /* The list was capped at 62ch, which left half the row empty. Two columns
-     use the width and keep the line length readable. */
-  .outcomes {
-    max-width: none;
-    columns: 2;
-    column-gap: 2.5rem;
-  }
-
-  .outcomes li { break-inside: avoid; }
-
-  /* One card in a full-width row looked like a banner. Centre it instead of
-     stretching it. */
-  .mentor { margin-left: auto; margin-right: auto; }
-
-  .certs { justify-content: center; }
-
-  .cert { max-width: 34rem; margin: 0 auto; }
-}
+/* Justifying a two-line bullet stretches its first line into a row of gaps.
+   Paragraphs keep the justified setting; short list items do not. */
+.compact li,
+.outcomes li,
+.week__sum { text-align: left; }
