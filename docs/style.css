@@ -493,3 +493,55 @@ code {
   .section { border-bottom: 0; page-break-inside: avoid; }
   .week, .cert { page-break-inside: avoid; }
 }
+
+/* --------------------------- wide-screen layout -------------------------- */
+/* Everything below only applies once there is room for a second column. The
+   phone layout is a single column and is left exactly as it was. */
+
+.overview__shot { margin: 0; }
+
+.overview__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.overview__shot figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+@media (min-width: 62rem) {
+  /* Text beside the graphic, rather than a column of words with nothing to
+     its right. */
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .overview .prose p { max-width: none; }
+
+  /* The list was capped at 62ch, which left half the row empty. Two columns
+     use the width and keep the line length readable. */
+  .outcomes {
+    max-width: none;
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .outcomes li { break-inside: avoid; }
+
+  /* One card in a full-width row looked like a banner. Centre it instead of
+     stretching it. */
+  .mentor { margin-left: auto; margin-right: auto; }
+
+  .certs { justify-content: center; }
+
+  .cert { max-width: 34rem; margin: 0 auto; }
+}
